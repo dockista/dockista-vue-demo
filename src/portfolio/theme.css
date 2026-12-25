@@ -1,0 +1,55 @@
+/* Portfolio: fine printed research. Warm paper, ink, and one forest green. */
+:root[data-theme='light'] {
+  --scheme: light;
+  --bg: #ece7dc;
+  --card: #fffdf8;
+  --well: #f5f1e8;
+  --thumb: #fffefb;
+  --hover: #f4f0e6;
+  --line: #e5dfd1;
+  --line-soft: #f0ebe0;
+  --line-strong: #cfc7b5;
+  --text: #1d1b16;
+  --text-2: #5b564a;
+  --text-3: #6c6657;
+  --accent: #1b5a40;
+  --accent-text: #1b5a40;
+  --on-accent: #ffffff;
+  --up: #17694a;
+  --down: #a63a26;
+  --warn: #7a5600;
+  --glass: rgb(255 253 248 / 0.86);
+  --shadow: 0 18px 50px rgb(56 46 24 / 0.18), 0 2px 8px rgb(56 46 24 / 0.09);
+  --shadow-card: 0 1px 2px rgb(56 46 24 / 0.04), inset 0 0 0 1px #e5dfd1;
+  --shadow-thumb: 0 1px 3px rgb(56 46 24 / 0.17);
+}
+:root[data-theme='dark'] {
+  --scheme: dark;
+  --bg: #0f0f0c;
+  --card: #191815;
+  --well: #22211c;
+  --thumb: #3a3830;
+  --hover: #26251f;
+  --line: #2e2c25;
+  --line-soft: #23221d;
+  --line-strong: #48453a;
+  --text: #f4f1e8;
+  --text-2: #aea897;
+  --text-3: #9d9786;
+  --accent: #7cc49f;
+  --accent-text: #93d3b1;
+  --on-accent: #0c2117;
+  --up: #6cc79a;
+  --down: #f08a72;
+  --warn: #e3c263;
+  --glass: rgb(36 35 29 / 0.84);
+  --shadow: 0 18px 50px rgb(0 0 0 / 0.55), 0 2px 8px rgb(0 0 0 / 0.4);
+  --shadow-card: inset 0 0 0 1px #26241e;
+  --shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.4);
+}
+:root { --radius: 10px; }
+
+/* Colours for the groups of a portfolio, in this order. They stay apart for people who are colour
+   blind. The last one is a plain grey: cash, or what belongs to no region. */
+:root[data-theme='light'] { --part-1: #107652; --part-2: #bf8010; --part-3: #3a6cae; --part-4: #a04676; --part-5: #a39b88; }
+:root[data-theme='dark'] { --part-1: #3fa877; --part-2: #c08222; --part-3: #5f92d6; --part-4: #c4679a; --part-5: #7d7768; }

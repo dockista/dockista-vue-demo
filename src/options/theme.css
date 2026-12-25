@@ -1,0 +1,50 @@
+/* Options and risk: warm graphite, like the housing of a measuring instrument, and one apricot. */
+:root[data-theme='dark'] {
+  --scheme: dark;
+  --bg: #0c0b0a;
+  --card: #171614;
+  --well: #211f1c;
+  --thumb: #3d3933;
+  --hover: #262420;
+  --line: #2c2925;
+  --line-soft: #211f1c;
+  --line-strong: #46413a;
+  --text: #f6f3ee;
+  --text-2: #aca499;
+  --text-3: #8f877b;
+  --accent: #f3a55c;
+  --accent-text: #f7bd85;
+  --on-accent: #201204;
+  --up: #58c998;
+  --down: #ff7b6b;
+  --warn: #f0d060;
+  --glass: rgb(36 33 30 / 0.8);
+  --shadow: 0 18px 50px rgb(0 0 0 / 0.55), 0 2px 8px rgb(0 0 0 / 0.4);
+  --shadow-card: inset 0 0 0 1px #23211e;
+  --shadow-thumb: 0 1px 3px rgb(0 0 0 / 0.4);
+}
+:root[data-theme='light'] {
+  --scheme: light;
+  --bg: #ebe8e3;
+  --card: #fffefc;
+  --well: #f2efea;
+  --thumb: #ffffff;
+  --hover: #f3f0ea;
+  --line: #e4dfd7;
+  --line-soft: #f0ece6;
+  --line-strong: #d0c9be;
+  --text: #1c1916;
+  --text-2: #5e574d;
+  --text-3: #6d655a;
+  --accent: #a9540a;
+  --accent-text: #994a05;
+  --on-accent: #ffffff;
+  --up: #11734d;
+  --down: #b83023;
+  --warn: #7d5a00;
+  --glass: rgb(255 254 252 / 0.84);
+  --shadow: 0 18px 50px rgb(50 38 22 / 0.2), 0 2px 8px rgb(50 38 22 / 0.1);
+  --shadow-card: 0 1px 2px rgb(50 38 22 / 0.05), inset 0 0 0 1px #e4dfd7;
+  --shadow-thumb: 0 1px 3px rgb(50 38 22 / 0.18);
+}
+:root { --radius: 9px; }

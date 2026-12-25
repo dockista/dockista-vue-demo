@@ -1,0 +1,237 @@
+/* The numbers that matter are set like in a printed report. Palatino stands before Georgia because
+   the figures of Georgia have different heights. */
+:root {
+  --serif: ui-serif, 'New York', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+}
+.fill { flex: 1; min-height: 0; }
+/* Panels look at their own width, not at the one of the window. */
+.panel { container-type: inline-size; }
+.empty strong { font-weight: 600; color: var(--text); }
+.empty { align-content: center; }
+.kpi strong { font-family: var(--serif); font-size: 14.5px; letter-spacing: -0.02em; }
+
+/* On paper, lighter would mean gone. */
+.button--quiet:hover { filter: none; background: var(--line); }
+
+/* ---- Shared by several panels */
+/* What does not fit beside the title starts a line of its own, on the left. */
+.panel-head:is(.title, .holdings *, .attribution *) { flex-wrap: wrap; justify-content: space-between; row-gap: 6px; }
+.panel-head:is(.title, .holdings *, .attribution *) > :last-child { margin-left: 0; }
+.title { padding: 8px 16px 6px; }
+.title h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 0; font: 600 20px/1.2 var(--serif); letter-spacing: -0.02em; }
+.title h2 small { font: 400 12.5px/1.4 var(--sans); letter-spacing: 0; color: var(--text-2); }
+.figures { display: flex; flex-wrap: wrap; gap: 6px 26px; flex: none; margin: 0; padding: 4px 16px 12px; }
+:is(.figures, .facts) dt { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-2); }
+:is(.figures, .facts) dd { margin: 0; font-family: var(--serif); font-weight: 600; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.015em; white-space: nowrap; }
+.figures dd { font-size: 19px; line-height: 1.35; }
+.figures .figures__first dd { font-size: 32px; line-height: 1.1; letter-spacing: -0.035em; }
+/* The labels stand in one line, and the numbers too. With their least widths nothing moves while
+   somebody points along a chart. */
+.figures > div { display: flex; flex-direction: column; justify-content: space-between; }
+.figures:not(.figures--trades) > div { min-width: 74px; }
+.figures:not(.figures--trades) > .figures__first { min-width: 118px; }
+@container (max-width: 480px) { .title h2, .title h2 small { display: block; } }
+@container (max-width: 640px) { .figures > .figures__more { display: none; } }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; flex: none; margin: 0; padding: 12px 16px 14px; }
+.facts dd { font-size: 17px; line-height: 1.3; }
+.facts small { display: block; font: 400 11px/1.35 var(--sans); letter-spacing: 0; color: var(--text-2); }
+@container (max-width: 330px) { .facts { grid-template-columns: 1fr 1fr; } .targets .facts { display: none; } }
+.facts--top { padding-top: 0; grid-template-columns: 1fr 1fr; }
+@container (min-width: 460px) { .facts--top { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; margin: 0; padding: 5px 16px 8px; flex: none; font-size: 11.5px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.legend strong { font-weight: 600; font-size: 12.5px; color: var(--text); }
+.legend span, .hint { display: inline-flex; align-items: center; gap: 6px; }
+.hint { font-size: 11.5px; color: var(--text-2); }
+.panel-head { padding-inline: 16px; }
+.panel .data :is(th, td):first-child { padding-left: 16px; }
+.panel .data :is(th, td):last-child { padding-right: 16px; }
+.data td { font-variant-numeric: tabular-nums; }
+.data tfoot td { position: sticky; bottom: 0; background: var(--card); border-top-color: var(--line); font-weight: 600; }
+.swatch { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 2.5px; flex: none; }
+.chip { display: inline-flex; align-items: center; gap: 5px; }
+.chip svg { transform: rotate(45deg); }
+/* What a line or a bar in a chart looks like. */
+.key { width: 14px; height: 0; border-top: 1.5px solid var(--text-3); }
+.key--accent { border-top: 2.5px solid var(--accent); border-radius: 2px; }
+.key--other { border-top: 2px solid var(--part-2); }
+.key--ink { border-top-color: var(--text); }
+.key--dotted { border-top-style: dotted; border-top-width: 2px; }
+.key--line { width: 2px; height: 11px; border: 0; background: var(--text); }
+.key--dot { width: 7px; height: 7px; border: 0; border-radius: 50%; background: var(--text); }
+.key--box { width: 8px; height: 8px; border: 0; border-radius: 2px; background: var(--part-1); }
+.key--out { background: var(--part-2); }
+
+.plot { position: relative; min-height: 90px; margin-left: 16px; }
+.plot > canvas { position: absolute; inset: 0; }
+.plot__days { position: absolute; inset: 0; cursor: crosshair; touch-action: pan-y; }
+.plot__days:focus-visible { outline-offset: -3px; border-radius: 6px; }
+
+/* ---- Mandates */
+.mandates__period { margin-left: auto; }
+.mandates { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0 8px 8px; }
+.mandates li { flex: 1 0 auto; max-height: 82px; display: flex; }
+.mandates button {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 3px 10px; width: 100%; padding: 8px;
+  border: 0; border-radius: 8px; background: none; text-align: left; transition: background-color 160ms;
+}
+.mandates button:hover { background: var(--hover); }
+.mandates button[aria-current='true'] { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.mandates button:focus-visible { outline-offset: -2px; }
+.mandates strong { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mandates small { font-size: 11.5px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mandates__change { font-weight: 600; }
+.mandates__spark { width: 64px; height: 18px; }
+.mandates__drift { font-size: 11px; font-weight: 550; color: var(--warn); }
+
+/* ---- Performance */
+.returns { flex: none; padding-top: 4px; }
+.returns th { position: static; }
+.returns td { padding-block: 5px; }
+.returns th[aria-current] { color: var(--text); font-weight: 650; box-shadow: inset 0 -2px var(--accent); }
+@container (max-width: 620px) { .returns { display: none; } }
+
+/* ---- Allocation */
+.strip { display: flex; gap: 2px; height: 10px; margin: 4px 16px 8px; flex: none; }
+.strip i { border-radius: 2px; transition: flex-grow 300ms ease-out; }
+.parts { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0 8px 8px; }
+.parts li { flex: 1 0 auto; max-height: 66px; display: flex; }
+.parts button {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto 54px; align-content: center; align-items: baseline; gap: 5px 8px; width: 100%; padding: 6px 8px;
+  border: 0; border-radius: 8px; background: none; text-align: left; transition: background-color 160ms;
+}
+.parts button:hover { background: var(--hover); }
+.parts button[aria-pressed='true'] { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.parts button:focus-visible { outline-offset: -2px; }
+.parts__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 550; }
+.parts__name small { margin-left: 8px; font-size: 11.5px; font-weight: 400; color: var(--text-2); }
+.parts__own { font-weight: 600; }
+.parts__drift { font-size: 12px; color: var(--text-2); }
+.parts__drift--far { color: var(--warn); font-weight: 600; }
+.parts__bar, .targets__bar { position: relative; grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--line-soft); }
+:is(.parts__bar, .targets__bar) i { display: block; height: 100%; border-radius: 3px; background: var(--part); transform-origin: left; transform: scaleX(var(--share)); transition: transform 300ms ease-out; }
+:is(.parts__bar, .targets__bar) b { position: absolute; top: -3px; left: calc(var(--aim) * 100% - 1px); width: 2px; height: 11px; border-radius: 1px; background: var(--text); box-shadow: 0 0 0 1.5px var(--card); transition: left 300ms ease-out; }
+@container (max-width: 330px) { .parts__name small { display: none; } }
+
+/* ---- Attribution */
+.attribution__body { display: flex; flex-direction: column; }
+.attribution__chart { position: relative; flex: 1 0 144px; margin: 0 16px; }
+.attribution__chart canvas { position: absolute; inset: 0; }
+.attribution table { flex: none; }
+.attribution td { padding-block: 3px; }
+/* Below the chart the whole table scrolls. A total that stays would hide what little there is. */
+@container (max-width: 719px) { .attribution tfoot td { position: static; } }
+@container (max-width: 330px) { .attribution :is(td, th):is(:nth-child(2), :nth-child(3)) { display: none; } }
+@container (min-width: 720px) {
+  .attribution__body { flex-direction: row; }
+  .attribution__chart { flex: 1; min-height: 168px; }
+  .attribution table { flex: none; align-self: flex-start; width: 380px; }
+  .attribution td { padding-block: 7px; }
+}
+
+/* ---- Holdings */
+.holdings__count { display: flex; align-items: center; gap: 10px; min-height: 24px; }
+.holdings th button { padding: 0; border: 0; background: none; color: inherit; font-weight: inherit; }
+.holdings th button:hover, .holdings th[aria-sort] { color: var(--text); }
+.holdings tbody .holdings__name { font-weight: 550; }
+.holdings td { padding-block: 7px; }
+.micro { display: inline-block; width: 54px; height: 4px; margin-right: 10px; vertical-align: 2px; border-radius: 2px; background: linear-gradient(var(--text-3), var(--text-3)) right / calc(var(--share) * 100%) 100% no-repeat; opacity: 0.55; }
+@container (max-width: 1040px) { .holdings__region { display: none; } }
+@container (max-width: 920px) { .holdings__class { display: none; } }
+@container (max-width: 780px) { .holdings__price, .micro { display: none; } }
+@container (max-width: 660px) { .holdings__gain { display: none; } }
+@container (max-width: 540px) { .holdings__value { display: none; } }
+@container (max-width: 440px) { .holdings__change { display: none; } .holdings :is(td, th) { padding-inline: 6px; } .holdings__name { max-width: 130px; overflow: hidden; text-overflow: ellipsis; } }
+
+@container (max-width: 300px) { .holdings__name { max-width: 116px; } .trades .trades__name { max-width: 108px; } }
+
+/* ---- Limits */
+.limits { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0 16px 8px; }
+.limits li { flex: 1 0 auto; max-height: 74px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 4px 8px; padding: 6px 0; }
+.limits li + li { border-top: 1px solid var(--line-soft); }
+.limits strong { font-weight: 600; }
+.limits .pill { justify-self: start; }
+.limits__used { grid-column: 3; font: 600 15px/1.2 var(--serif); letter-spacing: -0.02em; }
+.limits small { grid-column: 1 / 3; font-size: 11.5px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.limits small.num { grid-column: 3; }
+.limits__bar { grid-column: 1 / -1; position: relative; height: 5px; border-radius: 3px; background: var(--line-soft); }
+.limits__bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); transform-origin: left; transform: scaleX(var(--share)); transition: transform 300ms ease-out; }
+.limits__bar u { position: absolute; top: -3px; left: calc(var(--mark) * 100%); width: 2px; height: 11px; border-radius: 1px; background: var(--text); box-shadow: 0 0 0 1.5px var(--card); }
+.limits__bar b { position: absolute; top: -1.5px; left: calc(var(--next) * 100% - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 1.5px var(--card); transition: left 300ms ease-out; }
+.limits__bar :is(i, b).is-broken { background: var(--down); }
+
+/* ---- Risk */
+.legend--chart { padding: 0 16px 4px; }
+
+/* ---- Targets */
+.targets__presets { display: flex; flex-wrap: wrap; gap: 6px; flex: none; padding: 2px 16px 8px; }
+.targets__list { padding: 0 16px; display: flex; flex-direction: column; }
+.targets__row { flex: 1 0 auto; max-height: 104px; display: grid; grid-template-columns: minmax(0, 1fr) auto 96px; align-content: center; align-items: center; gap: 6px 14px; padding: 10px 0; }
+.targets__row + .targets__row { border-top: 1px solid var(--line-soft); }
+.targets__row label { display: flex; align-items: center; font-weight: 550; }
+.targets__row small { grid-column: 1 / -1; font-size: 11.5px; }
+.targets__now { color: var(--text-2); }
+.targets__input { position: relative; }
+.targets__input .input { padding-right: 26px; text-align: right; font-weight: 600; }
+.targets__input span { position: absolute; right: 10px; top: 8px; color: var(--text-2); pointer-events: none; }
+.targets__sum { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: none; min-height: 52px; padding: 8px 16px; border-top: 1px solid var(--line); }
+.targets__sum strong { font: 600 19px/1.2 var(--serif); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
+.targets__sum .button { margin-left: auto; }
+@container (max-width: 330px) { .targets__row { grid-template-columns: minmax(0, 1fr) auto 78px; column-gap: 8px; } }
+.targets__smallest { flex: none; grid-template-columns: 1fr 120px; align-items: center; padding: 4px 16px 14px; }
+.targets__smallest .input { text-align: right; }
+.targets__smallest small { grid-column: 1 / -1; font-size: 11.5px; }
+
+/* ---- Trades */
+.figures--trades { padding-top: 10px; }
+.trades td { padding-block: 7px; }
+.trades__name { font-weight: 550; }
+.trades__send { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; flex: none; padding: 10px 16px 14px; border-top: 1px solid var(--line); }
+.trades__send .button { margin-left: auto; }
+.trades__send .button:disabled { opacity: 0.45; cursor: default; filter: none; }
+@container (max-width: 700px) { .trades__price, .trades__cost { display: none; } }
+@container (max-width: 560px) { .trades__units { display: none; } }
+@container (max-width: 460px) { .trades__weights { display: none; } .trades__name { max-width: 120px; overflow: hidden; text-overflow: ellipsis; } .trades :is(td, th):is(.trades__name, .trades__amount) { padding-inline: 8px; } .trades :is(td, th).trades__amount { padding-right: 16px; } }
+
+/* ---- Cash flows */
+.cash__body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.cash__chart { flex: 1.3 1 120px; min-height: 120px; display: flex; flex-direction: column; padding: 0 16px; }
+.cash__side { flex: 1 1 140px; min-height: 90px; display: flex; flex-direction: column; }
+.cash__months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); flex: none; }
+@container (min-width: 332px) { .cash__months { margin-right: 48px; } }
+.cash__months button { height: 24px; margin: 0 1px; padding: 0; border: 0; border-radius: 0 0 6px 6px; background: none; color: var(--text-2); font-size: 11px; }
+.cash__months button:hover { color: var(--text); }
+.cash__months button[aria-pressed='true'] { background: var(--well); color: var(--text); font-weight: 600; }
+.cash__months span + span { display: none; }
+.cash__note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 36px; margin: 0; padding: 6px 16px; flex: none; font-size: 12px; font-weight: 550; }
+.cash__note .muted { font-weight: 400; }
+.cash__note .button { margin-left: auto; }
+.cash__list { list-style: none; margin: 0; padding: 0 16px 8px; }
+.cash__list li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: baseline; gap: 8px; padding: 5px 0; border-top: 1px solid var(--line-soft); font-size: 12.5px; }
+.cash__list li.muted { display: block; }
+.cash__list time { text-align: left; color: var(--text-2); font-size: 12px; }
+.cash__list button { justify-self: start; max-width: 100%; padding: 0; border: 0; background: none; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cash__list button:hover { text-decoration: underline; text-underline-offset: 3px; }
+@container (max-width: 400px) { .cash__months span:first-child { display: none; } .cash__months span + span { display: inline; } }
+@container (min-width: 640px) {
+  .cash__body { flex-direction: row; }
+  .cash__chart { flex: 1.4 1 0; padding-bottom: 8px; }
+  .cash__side { flex: 1 1 0; }
+}
+
+/* ---- Client letter: a sheet of paper */
+.letter__actions { display: flex; gap: 6px; }
+.letter__insert { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: none; padding: 4px 16px 10px; font-size: 12px; }
+.letter textarea {
+  resize: none; margin: 0 16px; padding: 22px 26px; border: 1px solid var(--line); border-radius: 6px; background: var(--well); color: var(--text);
+  font: 400 15.5px/1.6 var(--serif); scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent;
+}
+.letter textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.letter__foot { padding-block: 8px 10px; }
+.letter__foot span + span { margin-left: auto; }
+@container (max-width: 380px) { .letter textarea { padding: 14px; font-size: 14.5px; } }
+
+/* ---- Panels below each other */
+.dk-stack--accordion > .dk-header > :is(.dk-controls, .dk-slot) { display: none; }
+.dk-stack--accordion > .dk-header > .dk-tabs > .dk-tab { padding: 0 14px; border-radius: 0; border-bottom: 0; background: var(--card); }
+
